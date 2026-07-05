@@ -1,0 +1,60 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-SteadyDo 灵驭手 | 手机APP原型</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="mobile-only">
+  <main class="mobile-stage">
+    <div class="phone-shell app-only" aria-label="AI-SteadyDo 灵驭手手机APP原型">
+      <div class="phone-speaker"></div>
+      <div id="app" class="phone-screen">
+        <div class="app-page">
+          <div class="app-top">
+            <div></div>
+            <div>
+              <h2 class="app-title">AI-SteadyDo 灵驭手</h2>
+              <p class="app-subtitle">正在加载手机APP原型...</p>
+            </div>
+            <div></div>
+          </div>
+          <section class="card status-card">
+            <p class="app-subtitle">如果页面停在这里，请刷新一次</p>
+            <div class="status-label">手机APP原型</div>
+            <p>患者端 · 康复评估 · 康复小游戏</p>
+            <div class="sun"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden compatibility nodes for the prototype script. -->
+    <div class="prototype-hidden" aria-hidden="true">
+      <div id="pageStrip"></div>
+      <span id="currentTitle"></span>
+      <span id="currentSubtitle"></span>
+      <ul id="designNotes"></ul>
+      <span id="metricCompletion"></span>
+      <span id="metricStability"></span>
+      <span id="metricAssessments"></span>
+      <button class="role-tab active" data-role="patient" type="button"></button>
+      <button class="role-tab" data-role="family" type="button"></button>
+      <button class="role-tab" data-role="doctor" type="button"></button>
+    </div>
+  </main>
+
+  <script src="./app.js?v=20260705-13"></script>
+  <script>
+    window.addEventListener("load", function () {
+      var app = document.getElementById("app");
+      if (!app || app.textContent.indexOf("正在加载手机APP原型") === -1) return;
+      setTimeout(function () {
+        if (app.textContent.indexOf("正在加载手机APP原型") === -1) return;
+        app.innerHTML = '<div class="app-page"><div class="app-top"><div></div><div><h2 class="app-title">AI-SteadyDo 灵驭手</h2><p class="app-subtitle">脚本未加载，请按 Ctrl+F5 强制刷新</p></div><div></div></div><section class="card"><div class="status-label">加载被缓存拦截</div><p>请强制刷新当前页面，或重新打开 index.html。</p></section></div>';
+      }, 800);
+    });
+  </script>
+</body>
+</html>
