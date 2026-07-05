@@ -28,10 +28,8 @@ body {
 body.mobile-only {
   min-height: 100vh;
   min-height: 100dvh;
-  display: grid;
-  place-items: center;
   background:
-    radial-gradient(circle at 22% 6%, rgba(255, 163, 70, .34), transparent 22rem),
+    radial-gradient(circle at 22% 6%, rgba(255, 163, 70, .22), transparent 22rem),
     linear-gradient(135deg, #fff3df 0%, #fffaf5 48%, #ffffff 100%);
   overflow-x: hidden;
 }
@@ -40,13 +38,6 @@ body.mobile-only {
   min-height: 100vh;
   min-height: 100dvh;
   width: 100%;
-  display: grid;
-  place-items: center;
-  padding:
-    max(12px, env(safe-area-inset-top))
-    max(10px, env(safe-area-inset-right))
-    max(12px, env(safe-area-inset-bottom))
-    max(10px, env(safe-area-inset-left));
 }
 
 .prototype-hidden {
@@ -54,13 +45,16 @@ body.mobile-only {
 }
 
 .phone-shell.app-only {
-  position: relative;
-  top: auto;
-  width: min(390px, calc(100vw - 20px));
-  height: min(760px, calc(100vh - 24px));
-  height: min(760px, calc(100dvh - 24px));
-  min-height: min(620px, calc(100dvh - 24px));
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
   margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  position: static;
 }
 
 button {
@@ -294,30 +288,23 @@ h1 {
 }
 
 .phone-speaker {
-  width: 86px;
-  height: 24px;
-  background: #111;
-  border-radius: 0 0 16px 16px;
-  position: absolute;
-  top: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
+  display: none;
 }
 
 .phone-screen {
-  height: 100%;
-  border-radius: 32px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  border-radius: 0;
   overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
   background: #fffaf4;
 }
 
 .app-page {
-  min-height: 100%;
-  padding: 26px 18px calc(88px + env(safe-area-inset-bottom));
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(18px + env(safe-area-inset-top)) 16px calc(88px + env(safe-area-inset-bottom));
   background:
     radial-gradient(circle at 82% 16%, rgba(255,157,47,.28), transparent 62px),
     linear-gradient(#fffaf4, #fff);
@@ -463,19 +450,21 @@ h1 {
 }
 
 .bottom-nav {
-  position: sticky;
-  left: 0;
-  right: 0;
+  position: fixed;
+  left: 50%;
+  right: auto;
   bottom: 0;
+  width: min(480px, 100vw);
   height: calc(62px + env(safe-area-inset-bottom));
-  margin: 18px -18px calc(-88px - env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
+  transform: translateX(-50%);
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   background: rgba(255,255,255,.96);
   border-top: 1px solid rgba(244, 123, 32, .15);
+  box-shadow: 0 -8px 24px rgba(180, 104, 28, .08);
   backdrop-filter: blur(10px);
-  z-index: 10;
+  z-index: 100;
 }
 
 .nav-item {
@@ -1395,30 +1384,24 @@ h1 {
     padding: 14px;
   }
   .mobile-stage {
-    padding:
-      max(8px, env(safe-area-inset-top))
-      max(6px, env(safe-area-inset-right))
-      max(8px, env(safe-area-inset-bottom))
-      max(6px, env(safe-area-inset-left));
+    min-height: 100vh;
+    min-height: 100dvh;
   }
   .phone-shell {
-    width: min(390px, calc(100vw - 12px));
-    height: min(730px, calc(100vh - 16px));
-    height: min(730px, calc(100dvh - 16px));
-    min-height: min(560px, calc(100dvh - 16px));
-    padding: 12px 10px 14px;
-    border-radius: 34px;
-  }
-  .phone-speaker {
-    top: 11px;
-    width: 76px;
-    height: 20px;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    padding: 0;
+    border-radius: 0;
   }
   .phone-screen {
-    border-radius: 26px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    border-radius: 0;
   }
   .app-page {
-    padding: 24px 14px calc(84px + env(safe-area-inset-bottom));
+    padding: calc(16px + env(safe-area-inset-top)) 14px calc(84px + env(safe-area-inset-bottom));
   }
   .app-title {
     font-size: 18px;
@@ -1467,7 +1450,6 @@ h1 {
     padding: 0 14px;
   }
   .bottom-nav {
-    margin-left: -14px;
-    margin-right: -14px;
+    width: 100vw;
   }
 }
